@@ -10,28 +10,52 @@ permissions:
   contents: read
 
 jobs:
-  check:
-    name: check (node ${{ matrix.node }})
+  discover:
+    name: discover plugins
+    runs-on: ubuntu-latest
+    outputs:
+      plugins: ${{ steps.list.outputs.plugins }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: list
+        run: echo "plugins=$(node scripts/list-plugins.mjs)" >> "$GITHUB_OUTPUT"
+
+  repo:
+    name: repository checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Manifest, locale, detail, icon, import rules
+        run: npm run check
+      - name: Packaged file lists
+        run: npm run pack:dry
+
+  plugin:
+    name: ${{ matrix.plugin }} (node ${{ matrix.node }})
+    needs: discover
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
+        plugin: ${{ fromJSON(needs.discover.outputs.plugins) }}
         node: [20, 22, 24]
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
-
       - name: Syntax check
         run: node --check lib/index.js
-
-      - name: Manifest and packaging checks
-        run: node scripts/check-package.js
-
+        working-directory: plugins/${{ matrix.plugin }}
       - name: Behaviour tests
-        run: node --test
-
+        run: node --test test/*.test.mjs
+        working-directory: plugins/${{ matrix.plugin }}
       - name: Packed file list
         run: npm pack --dry-run
+        working-directory: plugins/${{ matrix.plugin }}

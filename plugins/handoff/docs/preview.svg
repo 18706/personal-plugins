@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="A conversation becomes a handoff document">
+  <g fill="none" stroke="#9CA3AF" stroke-width="2">
+    <rect x="40" y="56" width="150" height="46" rx="12"/>
+    <rect x="72" y="116" width="166" height="46" rx="12"/>
+    <rect x="40" y="176" width="150" height="46" rx="12"/>
+  </g>
+
+  <g fill="#9CA3AF" stroke="none">
+    <rect x="56" y="68" width="86" height="8" rx="4"/>
+    <rect x="56" y="82" width="52" height="8" rx="4"/>
+
+    <rect x="88" y="128" width="104" height="8" rx="4"/>
+    <rect x="88" y="142" width="66" height="8" rx="4"/>
+
+    <rect x="56" y="188" width="74" height="8" rx="4"/>
+    <rect x="56" y="202" width="44" height="8" rx="4"/>
+  </g>
+
+  <g stroke="#9CA3AF" stroke-width="2" fill="none" stroke-linecap="round">
+    <path d="M258 150 H 372"/>
+  </g>
+  <path d="M360 140 L 374 150 L 360 160" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="396" y="44" width="204" height="212" rx="12" fill="none" stroke="#2563EB" stroke-width="2.5"/>
+  <path d="M396 86 H 600" fill="none" stroke="#2563EB" stroke-width="2"/>
+
+  <g fill="#2563EB" stroke="none">
+    <rect x="416" y="62" width="96" height="10" rx="5"/>
+  </g>
+
+  <g fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="416" y="106" width="14" height="14" rx="4"/>
+    <path d="M419 113 L 422 116 L 428 109"/>
+    <rect x="416" y="142" width="14" height="14" rx="4"/>
+    <path d="M419 149 L 422 152 L 428 145"/>
+    <rect x="416" y="178" width="14" height="14" rx="4"/>
+    <path d="M419 185 L 422 188 L 428 181"/>
+  </g>
+
+  <g fill="#9CA3AF" stroke="none">
+    <rect x="446" y="109" width="118" height="8" rx="4"/>
+    <rect x="446" y="145" width="96" height="8" rx="4"/>
+    <rect x="446" y="181" width="108" height="8" rx="4"/>
+  </g>
+
+  <g fill="none" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round">
+    <path d="M416 214 H 560"/>
+    <path d="M416 232 H 520"/>
+  </g>
+</svg>

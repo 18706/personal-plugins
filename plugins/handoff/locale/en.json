@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Handoff",
+    "description": "Adds the /handoff command. Send `/handoff <what the next session will do>` — or `/handoff` and answer one question about it — and the plugin writes a handoff document into your OS temp directory (not the workspace): timestamp, workspace, git branch and SHA, the next-session focus, then the sections a fresh agent needs. It then asks the agent to fill those sections in place — where things stand, decisions, open questions, skills to load first, traps, and artifacts — with instructions not to restate what a spec, issue, or diff already says, and to redact secrets. The document is created before the model runs, so a usable brief exists even if the turn is interrupted. The guidance lives only for the two turns after the command and adds no model requests of its own. Turning the plugin off removes the command and the guidance; documents already written stay where they are.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "name": "dsh-plugin-handoff",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Handoff documents for DeepSeek Harness: /handoff writes a next-session brief into your OS temp directory.",
+  "type": "module",
+  "license": "MIT",
+  "author": "minh",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/18706/personal-plugins.git",
+    "directory": "plugins/handoff"
+  },
+  "bugs": {
+    "url": "https://github.com/18706/personal-plugins/issues"
+  },
+  "homepage": "https://github.com/18706/personal-plugins/tree/main/plugins/handoff#readme",
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "dsh",
+    "handoff",
+    "context-transfer",
+    "session"
+  ],
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "locale",
+    "docs",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.0-0 <0.3.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "compatibility": {
+      "dsh": ">=0.2.0-0 <0.3.0-0"
+    }
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

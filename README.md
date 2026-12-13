@@ -1,129 +1,92 @@
-# dsh-plugin-grill
+# personal-plugins
 
-Interactive design interrogation for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness).
-Type `/grill-me <goal>` and the agent interviews you in rounds — one structured question card per
-decision — until the plan is fully specified, then hands you a decision record instead of code.
+Personal [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) plugins, one installable
+bundle per directory. Every plugin here targets **DSH 0.2.x**, is **user-invoked** (nothing arms itself),
+and ships **no build step and no runtime `@deepseek-ai/*` dependency**.
 
 [中文说明](README.zh.md)
 
----
+## Plugins
 
-## Why another grill-me
+| Plugin | Command | What it does |
+| --- | --- | --- |
+| [grill-me](plugins/grill/README.md) | `/grill-me` | Interrogates you in rounds — one `ask_user_question` card per frontier — until a plan is fully specified, then hands you a decision record through plan mode. |
+| [handoff](plugins/handoff/README.md) | `/handoff` | Writes a next-session brief into your OS temp directory: timestamp, workspace, git state, decisions, open questions, traps, and the artifacts to read first. |
 
-Two projects shaped this one:
+```text
+/grill-me <goal>   →  questions before code
+/handoff <focus>   →  context for the next session
+```
 
-- [`mattpocock/skills` · grill-me](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me)
-  contributes the *method*: treat the work as a design tree, ask the whole **frontier** in rounds, look
-  facts up yourself, and stop only when the frontier is empty.
-- [`Domush/dsh-plugin-grill-me`](https://github.com/Domush/dsh-plugin-grill-me) contributes the
-  *integration*: a `/grill-me` slash command, plan-mode activation, and questions delivered through
-  `ask_user_question` cards.
-
-This plugin keeps both, and adds the part neither has: the session is **stateful**. It counts real
-question rounds from the durable session log, echoes your goal back on every assembly, refuses to
-re-enter plan mode you left yourself, and forces convergence when the round budget runs out.
-
-## What it does
-
-| Command | Effect |
-| --- | --- |
-| `/grill-me <goal>` | Arms the session, turns on plan mode, and starts round 1 with your goal |
-| `/grill-me` | Arms the session and waits — your next message becomes the goal |
-| `/grill-me status` | Reports the round, the stored goal, and whether plan mode is on |
-| `/grill-me off` | Ends the session and releases plan mode **only if this plugin turned it on** |
-
-While armed, the agent follows a gated system-prompt section:
-
-1. Every round is **one** `ask_user_question` call carrying the whole frontier (up to 5 questions).
-2. Each question puts the recommended option first, labelled `(Recommended)`, and offers real
-   alternatives; `multi_select` is used when choices are not exclusive.
-3. After your answers it restates the settled decisions as `D<n> decision → choice`, then recomputes
-   the frontier and opens the next round.
-4. It looks facts up itself (files, APIs, versions, subagents). Only decisions come to you.
-5. After 5 rounds, or when nothing is left to decide, it stops asking and presents the decision
-   record through `exit_plan_mode` — no implementation until you approve.
+Both commands are deliberately manual: they do nothing until you type them, because "should I be
+interrogated right now" and "is this a good moment to hand off" are your calls, not the model's.
 
 ## Install
 
-This bundle is a **local directory install**; it is not published to npm or the plugin market.
+Each directory is a complete bundle. There is no npm publish and no plugin-market listing — these are
+personal tools.
 
 1. Open the Web UI → **Settings** → **Plugins** → **Add plugin**.
-2. Paste the absolute path of this directory and confirm.
-3. Open a **new** session and type `/grill-me status`.
+2. Paste the absolute path of one plugin directory, e.g. `<checkout>/plugins/handoff`.
+3. Open a **new** session and try the command (see the plugin's README).
 
-The row is `grill-me` in `cordis.patch.yml`. To remove it, delete the bundle from **Plugins**;
-the command and the guidance disappear with it.
+Installing one plugin never installs the others; they are independent bundles with independent rows.
 
-## Configuration
+## Layout
 
-Optional. Add `config` to the inserted row:
-
-```yaml
-- insert:
-    - id: grill-me
-      name: dsh-plugin-grill
-      config:
-        maxRounds: 4
-        maxQuestionsPerRound: 3
-        language: zh
+```text
+personal-plugins/
+├── plugins/
+│   ├── grill-me/             dsh-plugin-grill
+│   │   ├── lib/index.js      the plugin (no build step)
+│   │   ├── cordis.patch.yml  the inserted Host row
+│   │   ├── locale/           display metadata, en + zh
+│   │   ├── docs/             detail image, design notes
+│   │   ├── test/             behaviour tests over a fake Host
+│   │   └── package.json      dsh.bundle contract
+│   └── handoff/              dsh-plugin-handoff, same shape
+├── scripts/                  repo-wide checks (no dependencies)
+└── .github/workflows/        ci (matrix) + release (per-plugin tags)
 ```
 
-| Key | Default | Meaning |
-| --- | --- | --- |
-| `commandName` | `grill-me` | Slash-command name (lowercase, `[a-z0-9_-]`). Change it if another plugin owns `grill-me` |
-| `planMode` | `true` | Enter plan mode when a session is armed |
-| `maxRounds` | `5` | Question rounds before the guidance switches to convergence (1–20) |
-| `maxQuestionsPerRound` | `5` | Upper bound on questions per round (1–12) |
-| `language` | `auto` | `auto` follows your language; `en` and `zh` force one |
-| `section` | *(built in)* | Replaces the guidance text. Supports `{goal}`, `{round}`, `{max}`, `{maxQuestions}` |
+A plugin directory is self-contained: it can be copied elsewhere and installed on its own. The only
+shared things are the license, the checks, and the release pipeline.
 
-Invalid values fall back to defaults instead of failing activation.
+## Rules
 
-## How it works
-
-A Host-only bundle: one `apply(ctx, config)` export, no build step, **no runtime dependency on
-`@deepseek-ai/*`** — it runs from any 0.2.x profile without an import shim.
-
-| Piece | API | Purpose |
-| --- | --- | --- |
-| Slash command | `ctx.commands.register()` | Runs against the agent; never becomes a model message |
-| Prompt section | `ctx.systemPrompt.section()` | `grill-me:guidelines`, ordered just after `plan:policy`, empty unless the session is armed |
-| Round counter | `ctx.on('session/event')` | Counts `tool/call` of `ask_user_question` — real rounds, not guesses |
-| Plan mode | `ctx.get('planMode')` | Optional; `get()`/`set()` guarded, ownership tracked so your own `/plan off` is respected |
-
-The section is evaluated at every assembly, so it survives compaction and re-forking: the tree and the
-goal are re-injected even when the transcript has been trimmed. Leaving plan mode retires the session
-by itself — the section returns `''` and the state is dropped.
-
-## Requirements and limitations
-
-- DeepSeek Harness **0.2.x** (`dsh.compatibility.dsh` = `>=0.2.0-0 <0.3.0-0`), Node.js ≥ 20.
-- `ask_user_question` must be available in the active preset, and an interactive client must be
-  attached; without an answerer the model's question call fails.
-- Plan mode is a soft layer: every tool stays available. This plugin restrains through prompt text,
-  not enforcement — use sandbox mode and approvals when you need hard limits.
-- Round accounting counts `ask_user_question` calls, not decisions. A model that asks two rounds in
-  one turn still uses two rounds.
-- The plugin adds no model requests and no storage of its own; state lives in memory for the life of
-  the session's agent.
+- **0.2.x only.** `dsh.compatibility.dsh` is `>=0.2.0-0 <0.3.0-0` for every plugin.
+- **No runtime Harness imports.** A profile install resolves bare specifiers from the profile, where
+  `@deepseek-ai/*` can be a stale copy; `scripts/check.mjs` enforces this.
+- **No build step.** `lib/index.js` is the shipped source.
+- **User-invoked only.** No plugin may arm itself, inject guidance without a command, or spend model
+  requests on its own.
+- **Display metadata is part of the deliverable.** Title, description, detail image, and an original
+  icon, in English and Chinese.
 
 ## Development
 
 ```sh
-npm test           # behaviour tests over a fake Host context
-npm run check      # node --check + manifest/locale/detail/icon/import checks
-npm run pack:dry   # inspect the exact file list a packed bundle would carry
+npm test        # every plugin's behaviour tests
+npm run check   # manifest, patch, locale, detail document, icon, import rules
+npm run pack:dry # pack each plugin and assert the tarball contents
+npm run plugins # JSON array of plugin directory names (used by CI)
 ```
 
-`test/` and `scripts/check-package.js` are deliberately dependency-free so CI runs them on a bare
-Node image. The engineering rationale — why there is no `@deepseek-ai/*` import, why state lives in
-memory, how convergence and plan-mode ownership work — is in [docs/DESIGN.md](docs/DESIGN.md).
+`npm test` runs each suite directly; a single plugin can be tested with
+`node --test plugins/<name>/test/*.test.mjs`.
 
-## Prior art and credits
+## Releasing
 
-Method by [Matt Pocock](https://github.com/mattpocock/skills) (`grilling` skill, MIT). DSH integration
-first demonstrated by [Domush](https://github.com/Domush/dsh-plugin-grill-me) (MIT). This is an
-independent implementation; see [CHANGELOG.md](CHANGELOG.md) for what differs.
+Tags carry the plugin name, because versions move independently:
+
+```sh
+git tag -a handoff-v0.1.0 -m "handoff v0.1.0"
+git push origin handoff-v0.1.0
+```
+
+`.github/workflows/release.yml` checks that the tag matches `plugins/<plugin>/package.json`, runs that
+plugin's tests, packs it, and attaches the tarball to a GitHub release. Tags without a plugin prefix
+(the original `v0.1.0`) are historical and do not trigger it.
 
 ## License
 

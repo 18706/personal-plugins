@@ -1,0 +1,7 @@
+# dsh-plugin-handoff bundle patch.
+# One Host row. The row `name` resolves from the profile's node_modules, where
+# the plugin manager installed this package (a local directory link or a copy).
+
+- insert:
+    - id: handoff
+      name: dsh-plugin-handoff
