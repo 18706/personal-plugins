@@ -36,6 +36,22 @@ session:
 Paste the session's command results in the pull request. A change to plan-mode
 handling must show `/plan off` followed by a new turn behaving normally.
 
+## Publishing a release
+
+The bundle is not published to npm; a release is a git tag plus the packed
+tarball attached to it.
+
+```sh
+# 1. bump the version in package.json and CHANGELOG.md, commit
+# 2. tag and push
+git tag -a v0.2.0 -m "v0.2.0"
+git push origin main --tags
+```
+
+`.github/workflows/release.yml` re-runs the checks, packs the bundle, and
+attaches `dsh-plugin-grill-*.tgz` to the GitHub release for that tag. Anyone can
+then install it from the tarball or from a checkout directory.
+
 ## Reporting a bug
 
 Include the DSH version (`dsh --version`, or the Desktop **About** panel), the

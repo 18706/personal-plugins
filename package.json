@@ -8,12 +8,12 @@
   "author": "minh",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/YOUR_GITHUB_USER/dsh-plugin-grill.git"
+    "url": "git+https://github.com/18706/dsh-plugin-grill.git"
   },
   "bugs": {
-    "url": "https://github.com/YOUR_GITHUB_USER/dsh-plugin-grill/issues"
+    "url": "https://github.com/18706/dsh-plugin-grill/issues"
   },
-  "homepage": "https://github.com/YOUR_GITHUB_USER/dsh-plugin-grill#readme",
+  "homepage": "https://github.com/18706/dsh-plugin-grill#readme",
   "keywords": [
     "deepseek-harness",
     "dsh-plugin",

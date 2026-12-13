@@ -33,4 +33,4 @@ First release.
 - The guidance changes phase at the round budget instead of repeating forever.
 - `language` is configurable, and the goal is echoed back into every assembly.
 
-[0.1.0]: https://github.com/YOUR_GITHUB_USER/dsh-plugin-grill/releases/tag/v0.1.0
+[0.1.0]: https://github.com/18706/dsh-plugin-grill/releases/tag/v0.1.0
