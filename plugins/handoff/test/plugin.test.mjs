@@ -210,7 +210,8 @@ test('disposing the agent drops the pending state', async (t) => {
 test('pure helpers stay stable', () => {
   const date = new Date(2026, 11, 13, 17, 20, 11)
   assert.equal(stamp(date), '2026-12-13-1720')
-  assert.match(humanTime(date), /Dec 13, 2026, 17:20:11 GMT\+8/u)
+  // The runner's zone is arbitrary; the offset must be present but not fixed.
+  assert.match(humanTime(date), /^Dec 13, 2026, 17:20:11 GMT[+-]\d{1,2}(?::\d{2})?$/u)
   assert.equal(slugOf('Fix the login redirect'), 'fix-the-login-redirect')
   assert.equal(slugOf('修复登录跳转'), 'handoff')
   assert.equal(slugOf(''), 'handoff')
