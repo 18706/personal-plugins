@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Grill me",
+    "description": "提供 /grill-me 命令。发送 `/grill-me <目标>`（或先 `/grill-me` 再描述目标）即可开始设计审问：智能体每轮通过一问一卡片的 ask_user_question 提出最关键的决策问题，每题首选带「(Recommended)」标记，随后复述已确定的决定；最多 5 轮，或直到没有未决问题为止。该会话会进入 plan mode，最终决策记录通过 exit_plan_mode 提交；`/grill-me status` 查看轮次，`/grill-me off` 结束。引导文本只存在于已激活会话的系统提示中，不额外发起模型请求、不读取对话以外的数据；除非关闭 plan mode 且你主动要求，否则不写任何文件。停用插件即移除命令与引导。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

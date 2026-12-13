@@ -1,0 +1,65 @@
+{
+  "name": "dsh-plugin-grill",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Interactive design interrogation for DeepSeek Harness: a /grill-me command that interviews you in rounds until a plan is fully specified.",
+  "type": "module",
+  "license": "MIT",
+  "author": "minh",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YOUR_GITHUB_USER/dsh-plugin-grill.git"
+  },
+  "bugs": {
+    "url": "https://github.com/YOUR_GITHUB_USER/dsh-plugin-grill/issues"
+  },
+  "homepage": "https://github.com/YOUR_GITHUB_USER/dsh-plugin-grill#readme",
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "dsh",
+    "grill-me",
+    "design-review",
+    "requirements",
+    "plan-mode"
+  ],
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "locale",
+    "docs",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.0-0 <0.3.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "compatibility": {
+      "dsh": ">=0.2.0-0 <0.3.0-0"
+    }
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check lib/index.js && node scripts/check-package.js",
+    "pack:dry": "npm pack --dry-run"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Grill me",
+    "description": "Adds the /grill-me command. Send `/grill-me <goal>` — or `/grill-me` and then describe the goal — to start a design interview: the agent asks one round of structured ask_user_question cards at a time, each with a recommended option, restates the decisions it settled, and stops after 5 rounds or when nothing is left to decide. It turns on plan mode for that session and hands the final decision record to exit_plan_mode; `/grill-me status` reports the round and `/grill-me off` ends the session. The guidance exists only in the armed session's system prompt, adds no model requests of its own, reads nothing outside the conversation, and writes no files unless plan mode is off and you ask for a record. Turning the plugin off removes the command and the guidance.",
+    "detail": "docs/DETAIL.md"
+  }
+}

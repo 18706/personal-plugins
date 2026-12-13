@@ -1,0 +1,23 @@
+name: Feature request
+description: A change to the grilling protocol or the command surface
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What goes wrong today
+      description: Describe the transcript or workflow that the current behaviour makes worse.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behaviour
+      description: What the agent or the command should do instead.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Prompt text, config key, or nothing at all.

@@ -1,0 +1,56 @@
+name: Bug report
+description: Something about /grill-me misbehaved
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for the report. Please include the exact command card text you saw.
+  - type: input
+    id: dsh
+    attributes:
+      label: DSH version
+      description: Output of `dsh --version`, or the Desktop About panel.
+      placeholder: 0.2.2-rc.5
+    validations:
+      required: true
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin version
+      description: From package.json, or the Plugin Manager row.
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where did it happen
+      options:
+        - Web UI (Desktop app)
+        - Web UI (dsh web)
+        - dsh CLI
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: Command typed, what the agent did, what you expected.
+      placeholder: |
+        1. /grill-me status
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Row config
+      description: The `grill-me` row from your cordis.patch.yml, if you changed it.
+      render: yaml
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I tried the same steps in a new session
+        - label: `ask_user_question` answers normally in that profile
